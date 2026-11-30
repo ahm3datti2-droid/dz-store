@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { INSTAGRAM_URL } from "@/lib/whatsapp";
+import SiteImage from "@/components/SiteImage";
+import { ABOUT_PHOTOS } from "@/data/instagram";
 
 export const metadata: Metadata = {
   title: "قصة دنيا | DZ store",
@@ -36,6 +38,17 @@ export default function AboutPage() {
         القطع، وهي اللي بتلبسها، وهي اللي بترد على متابعاتها بنفسها.
       </p>
 
+      <div className="mt-10">
+        <SiteImage
+          photoKey={ABOUT_PHOTOS[0]}
+          alt="دنيا زكريا يوم افتتاح محل DONIA في 7 نوفمبر 2025"
+          aspectClass="aspect-[4/3] md:aspect-[16/9]"
+        />
+        <p className="mt-3 text-xs text-neutral-500">
+          يوم افتتاح محل DONIA — 7 نوفمبر 2025
+        </p>
+      </div>
+
       <div className="mt-12">
         {TIMELINE.map((step, i) => (
           <article key={step.title} className="border-t border-neutral-200 py-8 first:border-t-2 first:border-black">
@@ -44,6 +57,31 @@ export default function AboutPage() {
             <p className="mt-3 max-w-2xl leading-relaxed text-neutral-600">{step.text}</p>
           </article>
         ))}
+      </div>
+
+      <div className="mt-12 grid gap-10 border-t border-neutral-200 pt-8 md:grid-cols-2 md:items-start">
+        <div>
+          <h2 className="text-2xl font-light tracking-tight">زوري المحل</h2>
+          <p className="mt-3 leading-relaxed text-neutral-700">
+            الفرع الوحيد حالياً — الإسماعيلية، السلطان حسين، شارع الجيش،
+            أمام قهوة المستكاوي القديمة.
+          </p>
+          <p className="mt-3 leading-relaxed text-neutral-700">
+            مواعيد الشتاء: يومياً من 12 ظهراً حتى 11 مساءً.
+          </p>
+          <p className="mt-3 text-sm text-neutral-500">
+            العنوان والمواعيد من منشورات دنيا على إنستجرام (29 نوفمبر 2026).
+          </p>
+        </div>
+        <div>
+          <SiteImage
+            photoKey={ABOUT_PHOTOS[1]}
+            alt="قصة دنيا والمحل — صور من بدايات DZ store"
+          />
+          <p className="mt-3 text-xs text-neutral-500">
+            من كل صورة حكاية — بدايات المحل والكولكشنات الأولى
+          </p>
+        </div>
       </div>
 
       <div className="mt-12 border-y border-black py-12 text-center">

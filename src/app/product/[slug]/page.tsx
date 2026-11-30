@@ -100,6 +100,18 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           <p className="mt-3 text-center text-xs text-neutral-500">
             الرسالة هتوصل جاهزة باسم المنتج — زوّدي اللون والمقاس قبل الإرسال.
           </p>
+          {product.postUrl && (
+            <p className="mt-4 text-center text-sm">
+              <a
+                href={product.postUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                شاهدي القطعة على إنستجرام
+              </a>
+            </p>
+          )}
         </div>
       </div>
 

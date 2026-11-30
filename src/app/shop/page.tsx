@@ -33,6 +33,11 @@ function ShopContent() {
       <p className="mt-3 text-neutral-600">
         كل منتجات DZ store — السعر عبر واتساب، والمقاسات من M حتى 2XL.
       </p>
+      <p className="mt-3 border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm leading-relaxed text-neutral-700">
+        دليل المقاسات: كل القطع متوفرة بمقاسات M وL وXL و2XL حسب التوفر —
+        أكّدي المقاس المناسب لقطعتك على واتساب قبل الطلب، وهنساعدك تختاري
+        المقاس الصح.
+      </p>
 
       <div className="mt-8 flex flex-col gap-3 border-y border-neutral-200 py-5 md:flex-row md:items-center md:justify-between">
         <input

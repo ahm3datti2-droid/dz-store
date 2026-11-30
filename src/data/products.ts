@@ -18,6 +18,14 @@ export interface Product {
   /** CSS gradient for the photo placeholder until real photos are added */
   gradient: string;
   monogram: string;
+  /**
+   * File stem of the verified real photo in public/products/
+   * (e.g. "pink-maxi-dress"). Absent when no matching real photo
+   * exists yet — the placeholder stays, clearly marked.
+   */
+  image?: string;
+  /** Instagram post the photo comes from (see docs/photo-sources.md). */
+  postUrl?: string;
 }
 
 export const CATEGORIES: Category[] = [
@@ -44,6 +52,8 @@ export const PRODUCTS: Product[] = [
     isNew: true,
     gradient: "linear-gradient(160deg,#f6c9d4 0%,#eeb7c6 45%,#d9a0ae 100%)",
     monogram: "فستان",
+    image: "pink-maxi-dress",
+    postUrl: "https://www.instagram.com/reel/DVmXYeqjWV1/",
   },
   {
     slug: "maxi-dress-chocolate",
@@ -57,6 +67,9 @@ export const PRODUCTS: Product[] = [
     isNew: true,
     gradient: "linear-gradient(160deg,#8a5a3b 0%,#6b4226 55%,#4a2c17 100%)",
     monogram: "فستان",
+    // Same frame as the pink dress: Donia wears pink, holds chocolate on a hanger.
+    image: "pink-maxi-dress",
+    postUrl: "https://www.instagram.com/reel/DVmXYeqjWV1/",
   },
   {
     slug: "set-black-white-trim",
@@ -81,6 +94,8 @@ export const PRODUCTS: Product[] = [
       "طقم بيج هادي مع لمسة سوداء — قطعتين متناسقتين، عملي وأنيق في نفس الوقت، ومن أكثر الأطقم اللي اتسأل عليها في التعليقات.",
     gradient: "linear-gradient(160deg,#e6d5b8 0%,#cbb28a 55%,#a98f66 100%)",
     monogram: "طقم",
+    image: "sets-reel",
+    postUrl: "https://www.instagram.com/reel/DDHegCcipmN/",
   },
   {
     slug: "set-grey-black-trim",
@@ -105,6 +120,8 @@ export const PRODUCTS: Product[] = [
       "طقم بني دافي مع لمسة بيضاء — من ألوان الشتا المميزة في Dz، ومتاح بنفس القصّة بأربع ألوان.",
     gradient: "linear-gradient(160deg,#a9805a 0%,#7d5a38 55%,#5a3d22 100%)",
     monogram: "طقم",
+    image: "sets-dec2025",
+    postUrl: "https://www.instagram.com/reel/DSz7nEwCKk-/",
   },
   {
     slug: "jacket-red-zip",
@@ -119,6 +136,8 @@ export const PRODUCTS: Product[] = [
     isNew: true,
     gradient: "linear-gradient(160deg,#d42b2b 0%,#a31212 55%,#6d0a0a 100%)",
     monogram: "جاكيت",
+    image: "carousel-oct06",
+    postUrl: "https://www.instagram.com/p/DeKKj1KCISi/",
   },
   {
     slug: "bomber-brown-suede",
@@ -145,6 +164,8 @@ export const PRODUCTS: Product[] = [
       "جاكيت جلد أسود بخطوط بيضاء — قطعة أساسية في دولاب الشتا، اتعرضت في جولة كولكشن Winter 2027 داخل المحل.",
     gradient: "linear-gradient(160deg,#2e2e2e 0%,#111111 60%,#000000 100%)",
     monogram: "جاكيت",
+    image: "carousel-oct17",
+    postUrl: "https://www.instagram.com/p/DemcBSFiGD1/",
   },
   {
     slug: "blazer-cream-peplum",
@@ -169,6 +190,8 @@ export const PRODUCTS: Product[] = [
       "كارديجان وردي مضلّع فوق تيشرت أبيض — من كولكشن Dz، مع جينز واسع وحذاء أبيض. متاح بنفس الموديل بلون رمادي.",
     gradient: "linear-gradient(160deg,#f2a7bb 0%,#e07f9d 55%,#b85c78 100%)",
     monogram: "كارديجان",
+    image: "pink-cardigan-collection",
+    postUrl: "https://www.instagram.com/p/DFprtVYtu49/",
   },
   {
     slug: "jeans-wide-leg-light",
@@ -181,6 +204,10 @@ export const PRODUCTS: Product[] = [
       "بنطلون جينز واسع بغسلة فاتحة — القطعة اللي بتتكرر في أغلب إطلالات دنيا، يليق مع البليزر والجاكيتات والكارديجان.",
     gradient: "linear-gradient(160deg,#a8c4de 0%,#7ba0c4 55%,#4f7396 100%)",
     monogram: "جينز",
+    // Same frame as the pink cardigan: the light-wash wide-leg jeans are
+    // worn with it, full-body, clearly visible.
+    image: "pink-cardigan-collection",
+    postUrl: "https://www.instagram.com/p/DFprtVYtu49/",
   },
 ];
 

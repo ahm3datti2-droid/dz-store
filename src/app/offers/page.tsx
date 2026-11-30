@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PRODUCTS } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
+import SiteImage from "@/components/SiteImage";
+import { OFFER_PHOTO } from "@/data/instagram";
 import { whatsappGeneralUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -15,26 +17,46 @@ export default function OffersPage() {
   );
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-      <div className="border-y border-black py-12 text-center">
-        <p className="eyebrow text-neutral-500" dir="ltr">
-          NEW OFFERS
-        </p>
-        <h1 className="mx-auto mt-4 max-w-2xl text-4xl font-light tracking-tight md:text-5xl">
-          اشتري قطعتين… والثالثة علينا
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl leading-relaxed text-neutral-600">
-          عرض Buy 2 Get 1 Free — اشتري قطعتين من الجاكيتات أو الشيرتات أو
-          البناطيل، واحصلي على قطعة ثالثة مجاناً. ممكن تخلطي بين الألوان
-          والموديلات.
-        </p>
-        <a
-          href={whatsappGeneralUrl("أهلاً DZ store، عايزة أستفيد من عرض اشتري 2 واحصلي على 1 مجاناً.")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-block bg-black px-10 py-4 text-xs font-medium tracking-[0.2em] text-white transition hover:bg-neutral-800"
-        >
-          اسألي عن العرض واتساب
-        </a>
+      <div className="grid gap-10 border-y border-black py-12 md:grid-cols-2 md:items-center">
+        <div className="text-center md:text-start">
+          <p className="eyebrow text-neutral-500" dir="ltr">
+            NEW OFFERS
+          </p>
+          <h1 className="mx-auto mt-4 max-w-2xl text-4xl font-light tracking-tight md:text-5xl">
+            اشتري قطعتين… والثالثة علينا
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-neutral-600">
+            عرض Buy 2 Get 1 Free — اشتري قطعتين من الجاكيتات أو الشيرتات أو
+            البناطيل، واحصلي على قطعة ثالثة مجاناً. ممكن تخلطي بين الألوان
+            والموديلات.
+          </p>
+          <a
+            href={whatsappGeneralUrl("أهلاً DZ store، عايزة أستفيد من عرض اشتري 2 واحصلي على 1 مجاناً.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block bg-black px-10 py-4 text-xs font-medium tracking-[0.2em] text-white transition hover:bg-neutral-800"
+          >
+            اسألي عن العرض واتساب
+          </a>
+        </div>
+        <div className="mx-auto w-full max-w-sm">
+          <SiteImage
+            photoKey={OFFER_PHOTO}
+            alt="دنيا تعرض قطع العرض — اشتري 2 واحصلي على 1 مجاناً"
+            eager
+          />
+          <p className="mt-3 text-center text-xs text-neutral-500">
+            من فيديو العرض على إنستجرام —{" "}
+            <a
+              href="https://www.instagram.com/reel/Dciwls5tIT5/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              شاهديه هنا
+            </a>
+          </p>
+        </div>
       </div>
 
       <section className="mt-14">

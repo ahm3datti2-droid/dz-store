@@ -1,11 +1,10 @@
 import type { Product } from "@/data/products";
+import SiteImage from "./SiteImage";
 
 /**
- * Photo placeholder until real product photos are supplied.
- * Flat editorial black/white block only — no gradients, no hotlinked
- * Instagram images, no stock photos, no invented product shots.
- * Tone alternates deterministically from the slug so the grid reads
- * as a high-contrast editorial spread.
+ * Real product photo from @doniazakariadz (local copy first, Instagram CDN
+ * as a short-lived fallback). Products with no verified matching photo yet
+ * keep the flat black/white editorial placeholder, clearly marked.
  */
 export default function ProductVisual({
   product,
@@ -14,10 +13,20 @@ export default function ProductVisual({
   product: Product;
   large?: boolean;
 }) {
+  if (product.image) {
+    return (
+      <SiteImage
+        photoKey={product.image}
+        alt={product.name}
+        eager={large}
+      />
+    );
+  }
+
   const dark = product.slug.length % 2 === 0;
   return (
     <div
-      className={`relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden ${
+      className={`relative flex aspect-[3/4] w-full flex-col items-center justify-center overflow-hidden ${
         dark ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-900"
       }`}
       role="img"

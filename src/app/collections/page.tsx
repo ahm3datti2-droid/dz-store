@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PRODUCTS } from "@/data/products";
+import { COLLECTION_PHOTOS } from "@/data/instagram";
 import ProductCard from "@/components/ProductCard";
+import SiteImage from "@/components/SiteImage";
 
 export const metadata: Metadata = {
   title: "الكولكشنات | DZ store",
@@ -41,6 +43,13 @@ export default function CollectionsPage() {
             </p>
             <p className="mt-2 text-sm text-neutral-500">{c.note}</p>
             <p className="mt-2 text-xs font-medium tracking-[0.18em] text-neutral-500">{items.length} قطع</p>
+            <div className="mt-8 overflow-hidden">
+              <SiteImage
+                photoKey={COLLECTION_PHOTOS[c.name]}
+                alt={`كولكشن ${c.name} — دنيا زكريا`}
+                aspectClass="aspect-[16/9] md:aspect-[21/9]"
+              />
+            </div>
             <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4">
               {items.map((p) => (
                 <ProductCard key={p.slug} product={p} />
